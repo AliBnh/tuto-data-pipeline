@@ -2,3 +2,5 @@
 venv/
 /model.pkl
 /eval
+
+dvc_plots/
