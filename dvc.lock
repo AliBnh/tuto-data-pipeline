@@ -35,21 +35,21 @@ stages:
       size: 4158
     params:
       params.yaml:
-        featurize.max_features: 100
-        featurize.ngrams: 1
+        featurize.max_features: 200
+        featurize.ngrams: 2
     outs:
     - path: data/features
       hash: md5
-      md5: 74642e90419272839886d8e51f730b44.dir
-      size: 1556292
+      md5: 71e261065148ae8db95fa0d86633f326.dir
+      size: 2232590
       nfiles: 2
   train:
     cmd: python src/train.py data/features model.pkl
     deps:
     - path: data/features
       hash: md5
-      md5: 74642e90419272839886d8e51f730b44.dir
-      size: 1556292
+      md5: 71e261065148ae8db95fa0d86633f326.dir
+      size: 2232590
       nfiles: 2
     - path: src/train.py
       hash: md5
@@ -63,20 +63,20 @@ stages:
     outs:
     - path: model.pkl
       hash: md5
-      md5: 66370a7b64ea241029f959260e1c9515
-      size: 1855060
+      md5: 43cc343af843de1127d95e7be0855527
+      size: 1958100
   evaluate:
     cmd: python src/evaluate.py model.pkl data/features
     deps:
     - path: data/features
       hash: md5
-      md5: 74642e90419272839886d8e51f730b44.dir
-      size: 1556292
+      md5: 71e261065148ae8db95fa0d86633f326.dir
+      size: 2232590
       nfiles: 2
     - path: model.pkl
       hash: md5
-      md5: 66370a7b64ea241029f959260e1c9515
-      size: 1855060
+      md5: 43cc343af843de1127d95e7be0855527
+      size: 1958100
     - path: src/evaluate.py
       hash: md5
       md5: 125a241720fa69befdb419a3b75e5bfb
@@ -84,6 +84,6 @@ stages:
     outs:
     - path: eval
       hash: md5
-      md5: 1f732bc50eb5ac4db9289771dad9e386.dir
-      size: 1404976
+      md5: 1012c2d95d89e9ebe01bd689f1a92192.dir
+      size: 1350241
       nfiles: 8
