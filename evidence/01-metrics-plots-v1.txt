@@ -1,0 +1,33 @@
+﻿=== dvc repro (evaluate) ===
+'data\data.xml.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Stage 'featurize' didn't change, skipping
+Stage 'train' didn't change, skipping
+Running stage 'evaluate':
+> python src/evaluate.py model.pkl data/features
+dvc : WARNING:dvclive:Ignoring `save_dvc_exp` because `dvc repro` is running.
+At line:15 char:14
++ $reproEval = dvc repro 2>&1 | Out-String
++              ~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING:dvclive...ro` is running.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Use `dvc exp run` to save experiment.
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+=== dvc metrics show ===
+Path               avg_prec.test    avg_prec.train    roc_auc.test    roc_auc.train
+eval\metrics.json  0.9014           0.95704           0.93196         0.97743
+
+=== dvc plots show ===
+file:///C:/Users/HP/Collections/Studies/S5%20P2/MLOps/DVC/TP3/tuto-data-pipeline/dvc_plots/index.html
+

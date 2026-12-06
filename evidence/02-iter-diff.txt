@@ -1,0 +1,58 @@
+﻿=== dvc repro (v2 params) ===
+'data\data.xml.dvc' didn't change, skipping
+Stage 'prepare' didn't change, skipping
+Running stage 'featurize':
+> python src/featurization.py data/prepared data/features
+dvc : The input data frame data/prepared\train.tsv size is (7996, 3)
+At line:5 char:11
++ $repro2 = dvc repro 2>&1 | Out-String
++           ~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The input data ...ze is (7996, 3):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The output matrix data/features\train.pkl size is (7996, 202) and data type is float64
+The input data frame data/prepared\test.tsv size is (2004, 3)
+The output matrix data/features\test.pkl size is (2004, 202) and data type is float64
+Updating lock file 'dvc.lock'
+
+Running stage 'train':
+> python src/train.py data/features model.pkl
+Input matrix size (7996, 202)
+X matrix size (7996, 200)
+Y matrix size (7996,)
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluate':
+> python src/evaluate.py model.pkl data/features
+WARNING:dvclive:Ignoring `save_dvc_exp` because `dvc repro` is running.
+Use `dvc exp run` to save experiment.
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+=== dvc metrics show ===
+Path               avg_prec.test    avg_prec.train    roc_auc.test    roc_auc.train
+eval\metrics.json  0.925            0.97437           0.94602         0.98667
+
+=== dvc params diff ===
+Path         Param                   HEAD    workspace
+params.yaml  featurize.max_features  100     200
+params.yaml  featurize.ngrams        1       2
+
+=== dvc metrics diff ===
+Path               Metric          HEAD     workspace    Change
+eval\metrics.json  avg_prec.test   0.9014   0.925        0.0236
+eval\metrics.json  avg_prec.train  0.95704  0.97437      0.01733
+eval\metrics.json  roc_auc.test    0.93196  0.94602      0.01406
+eval\metrics.json  roc_auc.train   0.97743  0.98667      0.00924
+
+=== dvc plots diff ===
+file:///C:/Users/HP/Collections/Studies/S5%20P2/MLOps/DVC/TP3/tuto-data-pipeline/dvc_plots/index.html
+

@@ -1,14 +1,17 @@
-# TP 02 - Data Pipeline
+# TP 03 - Metriques, Plots et Parametres
 
-Objectif : definir, executer et visualiser un pipeline de donnees reproductible avec DVC (`prepare` -> `featurize` -> `train`).
+Objectif : suivre les metriques (`dvc metrics`), visualiser les courbes (`dvc plots`), ajuster les hyperparametres dans `params.yaml` et comparer les iterations.
 
 ## Utilisation sous Windows PowerShell
 
 ```powershell
 $env:PATH = "$(Join-Path $PWD 'venv\Scripts');$env:PATH"
 dvc repro
-dvc dag
-dvc status
+dvc metrics show
+dvc metrics diff HEAD~1
+dvc params diff HEAD~1
+dvc plots show
+dvc plots diff HEAD~1
 git log --oneline
 ```
 
@@ -19,12 +22,14 @@ python -m venv venv
 .\venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-## Stages du pipeline (`dvc.yaml`)
+## Deroulement realise
 
-1. `prepare` : `python src/prepare.py data/data.xml` -> `data/prepared`
-2. `featurize` : `python src/featurization.py data/prepared data/features` -> `data/features`
-3. `train` : `python src/train.py data/features model.pkl` -> `model.pkl`
+1. Ajout du stage `evaluate` (`python src/evaluate.py model.pkl data/features` -> `eval`).
+2. Execution de `dvc repro`, consultation des metriques (`dvc metrics show`) et des graphiques (`dvc plots show`).
+3. Mise a jour de `params.yaml` (`max_features: 200`, `ngrams: 2`) et re-execution via `dvc repro`.
+4. Comparaison avec `dvc params diff`, `dvc metrics diff` et `dvc plots diff`.
+5. Validation dans Git (`dvc.lock`, `params.yaml`) et `dvc push` vers le remote local `myremote` (`../dvcstore`).
 
 ## Preuves
 
-Les sorties de `dvc repro`, `dvc dag` et `git log --oneline` sont enregistrees dans `evidence/`.
+Les sorties des commandes sont enregistrees dans `evidence/`.

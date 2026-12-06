@@ -1,0 +1,8 @@
+﻿4d251bf Amelioration du modele : ajout des bigrammes et augmentation des features
+2ae7f96 Create evaluation stage
+64a5fc9 Configure local DVC remote for TP3
+dec73c7 Add README and verification evidence for TP2
+4e1de2f first pipeline repro
+7dfcd7f pipeline defined
+5902825 Initial commit
+
