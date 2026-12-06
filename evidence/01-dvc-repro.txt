@@ -1,0 +1,36 @@
+﻿'data\data.xml.dvc' didn't change, skipping
+Running stage 'prepare':
+> python src/prepare.py data/data.xml
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+
+Running stage 'featurize':
+> python src/featurization.py data/prepared data/features
+dvc : The input data frame data/prepared\train.tsv size is (7996, 3)
+At line:13 char:13
++ $reproOut = dvc repro 2>&1 | Out-String
++             ~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (The input data ...ze is (7996, 3):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+The output matrix data/features\train.pkl size is (7996, 102) and data type is float64
+The input data frame data/prepared\test.tsv size is (2004, 3)
+The output matrix data/features\test.pkl size is (2004, 102) and data type is float64
+Updating lock file 'dvc.lock'
+
+Running stage 'train':
+> python src/train.py data/features model.pkl
+Input matrix size (7996, 102)
+X matrix size (7996, 100)
+Y matrix size (7996,)
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
